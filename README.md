@@ -42,4 +42,4 @@ DNS at registrar:
 - CEO bio         → src/pages/about.astro
 - Social links    → src/pages/contact.astro
 - DilDaily posts  → src/data/posts.ts (add new blog links at the top)
-- WhatsApp number → search 2348064797494 to update everywhere
+- WhatsApp number → search 2349025151604 to update everywhere
