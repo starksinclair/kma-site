@@ -1,13 +1,15 @@
 ---
-import Base from "../layouts/Base.astro";
-import { posts } from "../data/posts";
-import { WHATSAPP } from "../data/site";
+import Base from "../../layouts/Base.astro";
+import { WHATSAPP } from "../../data/site";
+import {
+  getPublishedPosts,
+  postHref,
+  isExternal,
+  formatDate,
+  isoDate,
+} from "../../lib/journal";
 
-function formatDate(iso: string) {
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", {
-    day: "numeric", month: "short", year: "numeric",
-  });
-}
+const posts = await getPublishedPosts();
 ---
 
 <Base
@@ -36,18 +38,32 @@ function formatDate(iso: string) {
           <span>Newest first</span>
         </div>
         {posts.map((post, i) => (
-          <a class="row" href={post.href} target="_blank" rel="noopener noreferrer">
+          <a
+            class="row"
+            href={postHref(post)}
+            target={isExternal(post) ? "_blank" : undefined}
+            rel={isExternal(post) ? "noopener noreferrer" : undefined}
+          >
             <span class="row__num">{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <span class="row__meta">{formatDate(post.date)}</span>
-              <h2 class="row__title">{post.title}</h2>
-              <p class="row__desc">{post.excerpt}</p>
+              <span class="row__meta">
+                <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                {post.data.draft && <span class="row__flag">Draft</span>}
+              </span>
+              <h2 class="row__title">{post.data.title}</h2>
+              <p class="row__desc">{post.data.excerpt}</p>
             </div>
-            <span class="tag">{post.tag}</span>
+            <span class="tag">{post.data.tag}</span>
             <span class="row__chev" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+              {isExternal(post) ? (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3h7v7M13 3L4 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              )}
             </span>
           </a>
         ))}

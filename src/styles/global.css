@@ -1003,7 +1003,239 @@ a.row .row__desc {
 }
 
 /* --------------------------------------------------------------------------
-   17. Responsive
+   17. Journal post & prose
+   -------------------------------------------------------------------------- */
+.post {
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-8);
+}
+
+.post__back {
+  margin-bottom: var(--space-6);
+}
+.post__back a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color var(--fast) var(--ease);
+}
+.post__back a:hover { color: var(--gold); }
+
+.post__head {
+  max-width: var(--measure);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+.post__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+  color: var(--text-subtle);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.post__dot { color: var(--line-strong); }
+.post__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--text-3xl);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.post__excerpt {
+  margin-top: var(--space-4);
+  color: var(--text-muted);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+.post__byline {
+  margin-top: var(--space-4);
+  color: var(--text-subtle);
+  font-size: var(--text-sm);
+}
+
+/* Small inline flag for a draft, so it is obvious in local preview. */
+.row__flag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid var(--gold-faint);
+  border-radius: var(--r-xs);
+  background: var(--gold-faint);
+  color: var(--gold);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+}
+
+.post__cover {
+  width: 100%;
+  margin-top: var(--space-6);
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--ink-900);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+/* ---- Body copy rendered from Markdown ---- */
+.prose {
+  max-width: var(--measure);
+  margin-top: var(--space-6);
+  color: var(--text-muted);
+  font-size: var(--text-base);
+  line-height: 1.75;
+}
+.prose > * + * { margin-top: var(--space-4); }
+
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.prose h2 { font-size: var(--text-2xl); margin-top: var(--space-7); }
+.prose h3 { font-size: var(--text-xl); margin-top: var(--space-6); }
+.prose h4 { font-size: var(--text-lg); margin-top: var(--space-5); }
+/* First heading should not push away from the post header. */
+.prose > :first-child { margin-top: 0; }
+
+.prose strong { color: var(--text); font-weight: 600; }
+
+.prose a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--fast) var(--ease);
+}
+.prose a:hover { color: var(--gold-strong); }
+
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+  list-style-position: outside;
+}
+.prose ul { list-style-type: disc; }
+.prose ol { list-style-type: decimal; }
+.prose li + li { margin-top: var(--space-2); }
+.prose li::marker { color: var(--text-subtle); }
+
+.prose blockquote {
+  margin-top: var(--space-6);
+  padding: var(--space-2) 0 var(--space-2) var(--space-5);
+  border-left: 2px solid var(--gold);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-lg);
+  line-height: 1.45;
+}
+.prose blockquote p + p { margin-top: var(--space-3); }
+
+.prose code {
+  padding: 2px 6px;
+  background: var(--ink-700);
+  border: 1px solid var(--line);
+  border-radius: var(--r-xs);
+  color: var(--text);
+  font-size: 0.9em;
+}
+.prose pre {
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--ink-900);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  overflow-x: auto;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: var(--text-sm);
+}
+
+.prose img {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--ink-900);
+}
+
+.prose hr {
+  margin-top: var(--space-7);
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+.prose th,
+.prose td {
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+.prose th { color: var(--text); font-family: var(--font-display); font-weight: 700; }
+
+/* ---- Previous / next ---- */
+.post__nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+.post__nav-link {
+  display: block;
+  padding: var(--space-4);
+  background: var(--ink-800);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.post__nav-link:hover { background: var(--ink-700); border-color: var(--line-strong); }
+.post__nav-link--next { text-align: right; }
+.post__nav-label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text-subtle);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.post__nav-title {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--text-base);
+  line-height: 1.25;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 860px) {
   .split { grid-template-columns: 1fr; }
@@ -1026,4 +1258,10 @@ a.row .row__desc {
   .gallery { grid-template-columns: 1fr 1fr; }
   .details > div { flex-direction: column; gap: var(--space-1); }
   .details dd { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .post { padding-top: var(--space-6); }
+  .post__nav { grid-template-columns: 1fr; }
+  .post__nav-link--next { text-align: left; }
 }

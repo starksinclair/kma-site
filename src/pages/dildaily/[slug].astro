@@ -1,0 +1,123 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  getPublishedPosts,
+  formatDate,
+  isoDate,
+  readingTime,
+} from "../../lib/journal";
+import type { JournalPost } from "../../lib/journal";
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  // Posts with an externalUrl live on another site; they have no page here.
+  const own = posts.filter((p) => !p.data.externalUrl);
+
+  return own.map((post, i) => ({
+    params: { slug: post.slug },
+    props: {
+      post,
+      newer: own[i - 1] ?? null,
+      older: own[i + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  post: JournalPost;
+  newer: JournalPost | null;
+  older: JournalPost | null;
+}
+
+const { post, newer, older } = Astro.props as Props;
+const { Content } = await post.render();
+const url = `https://growwithkma.com/dildaily/${post.slug}`;
+
+const jsonLd = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.excerpt,
+  datePublished: isoDate(post.data.date),
+  author: { "@type": "Organization", name: post.data.author },
+  publisher: { "@type": "Organization", name: "DilDaily" },
+  mainEntityOfPage: url,
+  ...(post.data.cover
+    ? { image: new URL(post.data.cover, "https://growwithkma.com").href }
+    : {}),
+  // Escape "<" so the payload can never close the <script> element early.
+}).replace(/</g, "\\u003c");
+---
+
+<Base
+  title={`${post.data.title} — DilDaily`}
+  description={post.data.excerpt}
+  ogType="article"
+  ogImage={post.data.cover}
+  head={`<script type="application/ld+json">${jsonLd}</script>`}
+>
+  <article class="wrap post">
+    <nav class="post__back" aria-label="Breadcrumb">
+      <a href="/dildaily">
+        <span aria-hidden="true">←</span> Journal
+      </a>
+    </nav>
+
+    <header class="post__head">
+      <p class="post__meta">
+        <span class="tag">{post.data.tag}</span>
+        <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+        <span class="post__dot" aria-hidden="true">·</span>
+        <span>{readingTime(post.body)}</span>
+        {post.data.draft && <span class="row__flag">Draft</span>}
+      </p>
+      <h1 class="post__title">{post.data.title}</h1>
+      <p class="post__excerpt">{post.data.excerpt}</p>
+      <p class="post__byline">By {post.data.author}</p>
+    </header>
+
+    {post.data.cover && (
+      <img
+        class="post__cover"
+        src={post.data.cover}
+        alt={post.data.coverAlt ?? ""}
+        loading="eager"
+        decoding="async"
+      />
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {(newer || older) && (
+      <nav class="post__nav" aria-label="More posts">
+        {older ? (
+          <a class="post__nav-link" href={`/dildaily/${older.slug}`}>
+            <span class="post__nav-label">Previous</span>
+            <span class="post__nav-title">{older.data.title}</span>
+          </a>
+        ) : <span />}
+        {newer ? (
+          <a class="post__nav-link post__nav-link--next" href={`/dildaily/${newer.slug}`}>
+            <span class="post__nav-label">Next</span>
+            <span class="post__nav-title">{newer.data.title}</span>
+          </a>
+        ) : <span />}
+      </nav>
+    )}
+  </article>
+
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want this kind of thinking on your brand?</h2>
+        <p>The journal is what we think about out loud. The work is what happens when we point it at a business.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href="/dildaily">More posts</a>
+      </div>
+    </div>
+  </section>
+</Base>

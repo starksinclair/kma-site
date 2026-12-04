@@ -1,0 +1,36 @@
+---
+/**
+ * The journal editor.
+ *
+ * Deliberately not wrapped in the site layout: the CMS renders its own full
+ * interface and the site's header, marquee and WhatsApp button would sit on
+ * top of it.
+ *
+ * The post fields it shows are defined in public/admin/config.yml.
+ */
+export const prerender = true;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Keep the editor out of search results. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Journal editor — DilDaily</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <!--
+      Sveltia CMS, pinned to an exact version on purpose: an unpinned CDN
+      script can change under the site without warning. To upgrade, bump the
+      version here after reading the release notes:
+      https://github.com/sveltia/sveltia-cms/releases
+    -->
+    <!-- No type="module": the Sveltia bundle is a classic script. -->
+    <script
+      is:inline
+      src="https://unpkg.com/@sveltia/cms@5.4.0/dist/sveltia-cms.js"></script>
+  </body>
+</html>

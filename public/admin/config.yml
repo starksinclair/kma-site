@@ -1,0 +1,114 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Journal editor configuration.
+#
+# This file tells the editor at /admin what a post looks like. The same fields
+# are declared for the site in src/content/config.ts — if you add a field in
+# one place, add it in the other, or the site will reject the post.
+
+backend:
+  name: github
+  repo: starksinclair/kma-site
+  branch: main
+  # Sign-in runs through this site's own /api/oauth routes, so there is no
+  # third-party service in the loop and no password to store anywhere.
+  base_url: https://growwithkma.com
+  auth_endpoint: api/oauth
+  commit_messages:
+    create: "journal: add {{slug}}"
+    update: "journal: update {{slug}}"
+    delete: "journal: remove {{slug}}"
+    uploadMedia: "journal: add image {{path}}"
+    deleteMedia: "journal: remove image {{path}}"
+
+site_url: https://growwithkma.com
+display_url: https://growwithkma.com
+logo:
+  # Relative, so it loads on the live site and on localhost alike.
+  src: /favicon.svg
+
+# Images dropped into a post are committed here and served from /posts/...
+media_folder: public/posts
+public_folder: /posts
+
+collections:
+  - name: journal
+    label: Journal
+    label_singular: Post
+    description: >-
+      Posts on growwithkma.com/dildaily. A new post starts as a draft, so
+      nothing goes live until you turn Draft off.
+    folder: src/content/journal
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    summary: "{{title}}"
+    sortable_fields: [date, title]
+    editor:
+      preview: false
+    fields:
+      - name: title
+        label: Headline
+        widget: string
+        hint: What readers see on the journal page. Shorter than 70 characters reads best in Google.
+
+      - name: date
+        label: Publish date
+        widget: datetime
+        date_format: YYYY-MM-DD
+        time_format: false
+        picker_utc: true
+        format: YYYY-MM-DD
+        hint: Posts are listed newest first.
+
+      - name: excerpt
+        label: Summary
+        widget: text
+        hint: One or two sentences. This shows under the headline and is what people see when the link is shared.
+
+      - name: tag
+        label: Tag
+        widget: select
+        default: Insights
+        options:
+          - Insights
+          - Marketing
+          - Sport
+          - Culture
+          - Case study
+          - Notes
+        hint: Groups related posts together. To add a new tag, it has to be added to this list first.
+
+      - name: author
+        label: Author
+        widget: string
+        default: DilDaily
+
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: true
+        hint: While this is on, the post stays hidden from the live site.
+
+      - name: cover
+        label: Lead image
+        widget: image
+        required: false
+        hint: Optional. Shown at the top of the post and used as the share image.
+
+      - name: coverAlt
+        label: Lead image description
+        widget: string
+        required: false
+        hint: Describe the image for people using a screen reader, and for when it fails to load.
+
+      - name: externalUrl
+        label: External link
+        widget: string
+        required: false
+        hint: Leave this empty for normal posts. Only fill it in for a post published somewhere else — the journal will then link straight out to it instead of showing the text below.
+
+      - name: body
+        label: Post
+        widget: markdown
+        required: false

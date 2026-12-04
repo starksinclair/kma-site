@@ -5,12 +5,21 @@ import "../styles/global.css";
 export interface Props {
   title?: string;
   description?: string;
+  /** "article" for journal posts, so shares render as an article card. */
+  ogType?: "website" | "article";
+  /** Absolute or root-relative path to a share image. */
+  ogImage?: string;
+  /** Extra <head> markup, e.g. JSON-LD for a post. */
+  head?: string;
 }
 
 const {
   title = "DilDaily — Digital marketing for sports, startups & brands in Africa",
   description =
     "DilDaily is a digital marketing studio helping sports organisations, startups and brands across Africa grow through strategy, content and campaigns that move real numbers.",
+  ogType = "website",
+  ogImage,
+  head,
 } = Astro.props;
 
 const nav = [
@@ -42,9 +51,11 @@ const marquee = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content="https://growwithkma.com" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="DilDaily" />
     <meta name="twitter:card" content="summary_large_image" />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, "https://growwithkma.com").href} />}
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, "https://growwithkma.com").href} />}
     <link rel="canonical" href={`https://growwithkma.com${currentPath === "/" ? "/" : currentPath}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,6 +65,7 @@ const marquee = [
       href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&display=swap"
     />
     <script is:inline>document.documentElement.classList.add("js");</script>
+    {head && <Fragment set:html={head} />}
   </head>
 
   <body>
