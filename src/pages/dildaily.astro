@@ -1,59 +1,78 @@
 ---
 import Base from "../layouts/Base.astro";
 import { posts } from "../data/posts";
+import { WHATSAPP } from "../data/site";
 
 function formatDate(iso: string) {
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric",
   });
 }
 ---
 
 <Base
-  title="DilDaily - Insights & News · growwithkma.com"
-  description="DilDaily - music, entertainment, sports, politics, and lifestyle insights from growwithkma.com."
+  title="Journal — DilDaily"
+  description="DilDaily's journal: notes on marketing, sport, music, culture and the stories moving the market."
 >
-  <div class="wrap">
-    <section>
-      <div class="eyebrow">Press tour · Now spinning</div>
-      <h2>DilDaily <span class="g">drops.</span></h2>
-      <p class="sub">
-        Fresh takes on music, entertainment, sports, politics, and lifestyle,
-        pressed as singles. Hit play to read the full story.
-      </p>
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>Journal</span>
+      <span>{posts.length} {posts.length === 1 ? "post" : "posts"}</span>
+    </div>
+    <h1 class="hero__title" style="font-size:var(--text-3xl);max-width:20ch" data-reveal>
+      Notes from the <span class="accent">studio.</span>
+    </h1>
+    <p class="hero__lead" data-reveal>
+      Marketing, sport, music, culture and the news that shapes how people pay attention.
+      Written when we have something worth saying rather than on a content calendar.
+    </p>
+  </section>
 
-      <div class="setlist">
-        <div class="setlist__head">
-          <span>DilDaily · The Insights Tour</span>
-          <span>{posts.length} {posts.length === 1 ? "Single" : "Singles"}</span>
+  <section class="wrap section">
+    {posts.length > 0 ? (
+      <div class="list" data-reveal>
+        <div class="list__head">
+          <span><strong>DilDaily</strong> — all posts</span>
+          <span>Newest first</span>
         </div>
         {posts.map((post, i) => (
-          <a
-            class="song song--link"
-            href={post.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <span class="song__no">{String(i + 1).padStart(2, "0")}</span>
+          <a class="row" href={post.href} target="_blank" rel="noopener noreferrer">
+            <span class="row__num">{String(i + 1).padStart(2, "0")}</span>
             <div>
-              <h3>{post.title}</h3>
-              <p>
-                <span class="song__meta">{formatDate(post.date)}</span>
-                {" · "}
-                {post.excerpt}
-              </p>
+              <span class="row__meta">{formatDate(post.date)}</span>
+              <h2 class="row__title">{post.title}</h2>
+              <p class="row__desc">{post.excerpt}</p>
             </div>
-            <span class="song__tag">{post.tag}</span>
-            <span class="song__play" aria-hidden="true">▶ Play</span>
+            <span class="tag">{post.tag}</span>
+            <span class="row__chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
           </a>
         ))}
       </div>
+    ) : (
+      <div class="card" data-reveal>
+        <h2 class="card__title">Nothing published yet</h2>
+        <p>The first posts are being written. In the meantime, the fastest way to hear what we think is to ask us directly.</p>
+        <div class="btn-row" style="margin-top:var(--space-5)">
+          <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    )}
+  </section>
 
-      {posts.length === 0 && (
-        <p class="sub" style="margin-top:24px">New drops coming soon.</p>
-      )}
-    </section>
-  </div>
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want this kind of thinking on your brand?</h2>
+        <p>The journal is what we think about out loud. The work is what happens when we point it at a business.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href="/work">See the work</a>
+      </div>
+    </div>
+  </section>
 </Base>

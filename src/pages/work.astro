@@ -1,44 +1,132 @@
 ---
 import Base from "../layouts/Base.astro";
+import { shots, caseMetrics, WHATSAPP } from "../data/site";
 ---
-<Base title="Work - DilDaily · growwithkma.com">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow">The records wall</div>
-      <h2>Certified <span class="g">results.</span></h2>
-      <p class="sub">Case studies that went gold - starting with our headline release, SportyKore.</p>
 
-      <div class="record-case" style="margin-bottom:32px">
-        <div class="mini-vinyl" aria-hidden="true"></div>
-        <div>
-          <div class="plat">Case Study 001 · Sports Marketing</div>
-          <h3>
-            <img src="/logo.jpeg" alt="SportyKore logo" width="42" height="42" />
-            SportyKore
-          </h3>
-          <p><strong style="color:#fff">The brief:</strong> take a brand-new grassroots soccer league management platform to the academies who needed it - and convert interest into active, running leagues.</p>
-          <p><strong style="color:#fff">The performance:</strong> DilDaily built the positioning and messaging, created academy-facing content, ran direct outreach campaigns, and developed partnerships with football organizations across the community.</p>
-          <p><strong style="color:#fff">The encore:</strong> 15 academies onboarded and 4 partnerships secured, with leagues running real fixtures week after week on the platform.</p>
-          <div class="rstats">
-            <div><div class="rs__n">15</div><div class="rs__l">Academies signed</div></div>
-            <div><div class="rs__n">4</div><div class="rs__l">Partnerships</div></div>
-            <div><div class="rs__n">↑</div><div class="rs__l">Active leagues</div></div>
+<Base
+  title="Work — DilDaily"
+  description="Case studies from DilDaily, starting with SportyKore: 15 academies onboarded and 4 partnerships secured for a grassroots football league platform."
+>
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>Work</span>
+      <span>01 case study</span>
+    </div>
+    <h1 class="hero__title" style="font-size:var(--text-3xl);max-width:20ch" data-reveal>
+      Results we can put a <span class="accent">number</span> on.
+    </h1>
+    <p class="hero__lead" data-reveal>
+      We would rather show one engagement properly than list ten logos without context.
+      Here is what we were asked to do, what we did, and where it landed.
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <article class="case" data-reveal>
+      <header class="case__head">
+        <div class="case__brand">
+          <img class="case__logo" src="/logo.jpeg" alt="" width="44" height="44" />
+          <div>
+            <h2 class="case__name">SportyKore</h2>
+            <p class="case__kicker">Sports platform · Launch marketing &amp; partnerships</p>
           </div>
         </div>
-      </div>
+        <span class="tag tag--gold">Case study 001</span>
+      </header>
 
-      <div class="gallery">
-        <div class="gallery__item"><img src="/onboarding.png" alt="SportyKore onboarding" loading="lazy" /><div class="gallery__cap">Onboarding</div></div>
-        <div class="gallery__item"><img src="/match-center.png" alt="Live match center" loading="lazy" /><div class="gallery__cap">Match Center</div></div>
-        <div class="gallery__item"><img src="/manage-leagues.png" alt="League management" loading="lazy" /><div class="gallery__cap">League Mgmt</div></div>
-        <div class="gallery__item"><img src="/player-profile.png" alt="Player profile" loading="lazy" /><div class="gallery__cap">Player Profile</div></div>
-      </div>
+      <div class="case__body">
+        <div class="case__notes">
+          <div class="case__note">
+            <h3>The brief</h3>
+            <p>
+              SportyKore had built a league management platform for grassroots football
+              across Africa. It had no audience, no accounts and no proof. The job was to
+              reach the academies who needed it and turn interest into leagues that actually run.
+            </p>
+          </div>
+          <div class="case__note">
+            <h3>What we did</h3>
+            <p>
+              We wrote the positioning and messaging, produced content aimed squarely at
+              academy decision-makers, and ran direct outreach into football organisations
+              rather than waiting for inbound traffic that was never going to arrive.
+            </p>
+          </div>
+          <div class="case__note">
+            <h3>Where it landed</h3>
+            <p>
+              Fifteen academies onboarded and four partnerships signed. More importantly,
+              the leagues kept running — real fixtures on the platform week after week
+              instead of accounts that sign up once and go quiet.
+            </p>
+          </div>
+        </div>
 
-      <div class="stats" style="margin-top:32px;padding-bottom:0">
-        <div class="stat"><div class="stat__n">＋</div><div class="stat__l">Testimonials coming soon</div></div>
-        <div class="stat"><div class="stat__n">＋</div><div class="stat__l">Client logos coming soon</div></div>
-        <div class="stat"><div class="stat__n">＋</div><div class="stat__l">Blog coming soon</div></div>
+        <div class="case__metrics">
+          {caseMetrics.map((m) => (
+            <div>
+              <div class="metric__value">{m.value}</div>
+              <div class="metric__label">{m.label}</div>
+            </div>
+          ))}
+        </div>
       </div>
-    </section>
-  </div>
+    </article>
+
+    <div class="gallery" data-reveal>
+      {shots.map((shot) => (
+        <figure class="shot">
+          <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" width={shot.w} height={shot.h} />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <div data-reveal>
+        <p class="eyebrow">What this says about us</p>
+        <h2>Outreach beats waiting for <span class="accent">inbound.</span></h2>
+        <p class="body-text" style="margin-top:var(--space-5)">
+          A new platform in a trust-driven sector does not get found. It gets introduced.
+          The content mattered, but the partnerships came from going directly to the
+          people who run academies and making the case in person.
+        </p>
+        <p class="body-text">
+          That is how we approach most launches: build something worth talking about,
+          then take it to the room yourself rather than hoping the room shows up.
+        </p>
+      </div>
+      <div data-reveal>
+        <article class="card">
+          <h3 class="card__title">Currently building</h3>
+          <p style="margin-bottom:var(--space-4)">
+            We are early enough that the case study wall is short and honest. Client
+            testimonials, a wider logo set and further write-ups are in progress and will
+            be published here as engagements complete.
+          </p>
+          <a class="link-arrow" href="/contact">
+            Be the next case study
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Want a result like this one?</h2>
+        <p>Tell us the number you need to move and we will tell you honestly whether we can move it.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </Base>

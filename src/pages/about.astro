@@ -1,28 +1,129 @@
 ---
 import Base from "../layouts/Base.astro";
+import { WHATSAPP } from "../data/site";
+
+const principles = [
+  { title: "Mission",  body: "To give growing businesses marketing that is creative enough to get noticed and disciplined enough to be measured." },
+  { title: "Vision",   body: "To become one of Africa's most trusted marketing studios — known for the results we can prove, not the campaigns we can describe." },
+  { title: "Approach", body: "Strategy before spend. One agreed number per engagement. Weekly output rather than quarterly reveals." },
+];
+
+const clients = [
+  "Football clubs & academies",
+  "Startups & founders",
+  "Schools & education",
+  "NGOs & community programmes",
+  "Events & promoters",
+  "Personal brands",
+  "E-commerce",
+  "Sports athletes",
+];
 ---
-<Base title="About - DilDaily · growwithkma.com">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow">The band bio</div>
-      <h2>From the stage to <span class="g">the strategy.</span></h2>
-      <div class="two" style="margin-top:36px">
-        <div>
-          <p class="sub" style="margin-bottom:18px">DilDaily is a results-driven digital marketing agency helping businesses, startups, sports organizations, and personal brands grow. We combine creativity, technology, and data-driven insight to build awareness, generate quality leads, and drive measurable growth - online at growwithkma.com.</p>
-          <p class="sub">Our CEO spent years as a working musician before founding DilDaily. Every show taught the same lesson great marketing needs: know your audience, command the room, and leave them wanting an encore. We don't just market businesses - we build brands people trust.</p>
-          <ul class="why">
-            <li>Creative solutions, results-driven strategy</li>
-            <li>Affordable pricing &amp; fast delivery</li>
-            <li>Client-focused, professional team</li>
-            <li>Innovative marketing, every campaign</li>
-          </ul>
-        </div>
-        <div>
-          <div class="amp-card"><h3>Mission</h3><p>To empower businesses with creative marketing solutions that deliver measurable growth and long-term success.</p></div>
-          <div class="amp-card"><h3>Vision</h3><p>To become Africa's leading marketing agency, recognized for innovation, creativity, and exceptional results.</p></div>
-          <div class="amp-card"><h3>Venues we play</h3><p>Football clubs &amp; academies · Startups · Schools · NGOs · Events · Personal brands · E-commerce</p></div>
+
+<Base
+  title="About — DilDaily"
+  description="DilDaily is a digital marketing studio founded by a former working musician. The same instincts that hold a room now build brands across Africa."
+>
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>About</span>
+      <span>The studio</span>
+    </div>
+    <h1 class="hero__title" style="font-size:var(--text-3xl);max-width:20ch" data-reveal>
+      From the stage to the <span class="accent">strategy.</span>
+    </h1>
+    <p class="hero__lead" data-reveal>
+      DilDaily is a digital marketing studio working with businesses, startups, sports
+      organisations and personal brands. We combine creative work, technology and honest
+      measurement to build awareness, generate real leads and grow revenue.
+    </p>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <div data-reveal>
+        <p class="eyebrow">The founder's story</p>
+        <h2>Years of playing to rooms that owed us <span class="accent">nothing.</span></h2>
+        <p class="body-text" style="margin-top:var(--space-5)">
+          Before DilDaily existed, our founder was a working musician. Not the arena kind —
+          the kind who loads his own gear, plays to a half-full room on a Tuesday, and has to
+          win that room over from the first bar.
+        </p>
+        <p class="body-text">
+          That is a brutal, useful education in marketing. A room tells you the truth
+          immediately. You learn that the opening decides everything, that attention is
+          lent rather than owned, and that every single night you have to earn the right to
+          play the next song. Nobody is obliged to care.
+        </p>
+        <p class="body-text">
+          Marketing is the same job with different equipment. Know exactly who is in the
+          room. Open with something worth their time. Keep delivering until they come back
+          on purpose — and be honest about whether they did.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <blockquote class="quote">
+          <p>A half-full room on a Tuesday teaches you more about attention than any campaign deck.</p>
+          <cite>DilDaily · Founder</cite>
+        </blockquote>
+
+        <div class="grid" style="margin-top:var(--space-6)">
+          {principles.map((p) => (
+            <article class="card">
+              <h3 class="card__title">{p.title}</h3>
+              <p>{p.body}</p>
+            </article>
+          ))}
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="split">
+      <div data-reveal>
+        <p class="eyebrow">What you get</p>
+        <h2>What working with us actually <span class="accent">looks like.</span></h2>
+        <ul class="checks" style="margin-top:var(--space-5)">
+          {[
+            "A written plan before any money is spent",
+            "One number we agree to be measured on",
+            "Work shipped weekly, visible as it happens",
+            "Pricing that fits a growing business",
+            "Reporting in plain language, no vanity metrics",
+            "Direct access — you talk to the people doing the work",
+          ].map((item) => (
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div data-reveal>
+        <p class="eyebrow">Who we work with</p>
+        <h2 style="font-size:var(--text-xl)">Rooms we know how to <span class="accent">read.</span></h2>
+        <div class="socials" style="margin-top:var(--space-5)">
+          {clients.map((c) => <span class="tag" style="padding:8px 12px">{c}</span>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Let's find out if we are the right fit.</h2>
+        <p>Tell us what you are trying to grow. If we are not the right studio for it, we will say so and point you somewhere better.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </Base>

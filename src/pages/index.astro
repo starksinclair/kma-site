@@ -1,111 +1,245 @@
 ---
 import Base from "../layouts/Base.astro";
 import { posts } from "../data/posts";
+import { services, stats, shots, caseMetrics, WHATSAPP } from "../data/site";
 
 function formatDate(iso: string) {
-  return new Date(iso + "T12:00:00").toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
+  return new Date(iso + "T12:00:00").toLocaleDateString("en-GB", {
+    day: "numeric", month: "short", year: "numeric",
   });
 }
 
 const latest = posts.slice(0, 3);
+const featured = services.filter((s) => s.featured);
 ---
 
 <Base>
-  <div class="wrap">
-    <div class="hero">
-      <div>
-        <div class="hero__tour">DilDaily · World Growth Tour</div>
-        <h1 class="hero__h1">
-          Marketing<br />that <span class="out">delivers</span><br />results.
-        </h1>
-        <p class="hero__p">
-          Helping businesses, brands, and sports organizations grow through creative
-          digital marketing and innovative strategies. Your brand, headlining.
-        </p>
-        <div class="hero__btns">
-          <a class="btn btn--gold" href="https://wa.me/2349025151604" target="_blank" rel="noopener">WhatsApp Us</a>
-          <a class="btn btn--line" href="/contact">Request a quote</a>
-        </div>
-      </div>
-      <div class="vinyl-wrap" aria-hidden="true">
-        <div class="vinyl"><span class="vinyl__label">DIL</span></div>
-      </div>
+  <!-- ───────────────────────────── Hero ───────────────────────────── -->
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>Digital marketing studio · Africa</span>
+      <span>Est. 2024</span>
     </div>
 
-    <div class="stats">
-      <div class="stat"><div class="stat__n">15</div><div class="stat__l">Academies signed</div></div>
-      <div class="stat"><div class="stat__n">4</div><div class="stat__l">Partnerships secured</div></div>
-      <div class="stat"><div class="stat__n">12</div><div class="stat__l">Services on the setlist</div></div>
-      <div class="stat"><div class="stat__n">1</div><div class="stat__l">Goal - your growth</div></div>
+    <h1 class="hero__title" data-reveal>
+      Marketing that moves the <span class="accent">numbers</span>, not just the feed.
+    </h1>
+
+    <p class="hero__lead" data-reveal>
+      DilDaily plans, produces and runs campaigns for sports organisations, startups and
+      brands that need growth they can point at — signed accounts, booked partnerships,
+      filled rooms. Strategy first, then the work that earns attention.
+    </p>
+
+    <div class="btn-row" data-reveal>
+      <a class="btn btn--primary" href="/contact">
+        Start a project
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a class="btn btn--ghost" href="/work">See the results</a>
     </div>
 
-    <section style="padding-top:0">
-      <div class="eyebrow">Headline act</div>
-      <h2>SportyKore went <span class="g">platinum.</span></h2>
-      <p class="sub">Our flagship sports engagement - launch marketing and academy outreach for a grassroots soccer league management platform built for football communities across Africa.</p>
-      <div class="record-case">
-        <div class="mini-vinyl" aria-hidden="true"></div>
-        <div>
-          <div class="plat">★ Certified growth record</div>
-          <h3>
-            <img src="/logo.jpeg" alt="SportyKore logo" width="42" height="42" />
-            SportyKore
-          </h3>
-          <p>DilDaily built the positioning, produced academy-facing content, ran direct outreach campaigns, and secured partnerships - turning a new platform into an active league network across the football community.</p>
-          <div class="rstats">
-            <div><div class="rs__n">15</div><div class="rs__l">Academies onboarded</div></div>
-            <div><div class="rs__n">4</div><div class="rs__l">Partnerships secured</div></div>
-            <div><div class="rs__n">↑</div><div class="rs__l">Leagues growing weekly</div></div>
-          </div>
-          <div style="margin-top:22px"><a class="btn btn--line" href="/work">Full case study</a></div>
-        </div>
-      </div>
-      <div class="gallery">
-        <div class="gallery__item"><img src="/onboarding.png" alt="SportyKore onboarding" loading="lazy" /><div class="gallery__cap">Onboarding</div></div>
-        <div class="gallery__item"><img src="/match-center.png" alt="SportyKore live match center" loading="lazy" /><div class="gallery__cap">Match Center</div></div>
-        <div class="gallery__item"><img src="/manage-leagues.png" alt="SportyKore league management" loading="lazy" /><div class="gallery__cap">League Mgmt</div></div>
-        <div class="gallery__item"><img src="/player-profile.png" alt="SportyKore player profile" loading="lazy" /><div class="gallery__cap">Player Profile</div></div>
-      </div>
-    </section>
+    <p class="hero__note">Typical reply within a few hours · WhatsApp, email or the form.</p>
 
-    {latest.length > 0 && (
-      <section>
-        <div class="eyebrow">Now spinning</div>
-        <h2>Latest DilDaily <span class="g">singles.</span></h2>
-        <p class="sub">Insights and news drops - add more anytime from the posts array.</p>
-        <div class="setlist">
-          <div class="setlist__head">
-            <span>DilDaily · Hot rotation</span>
-            <a href="/dildaily" style="color:inherit">Full setlist →</a>
+    <dl class="stat-strip" data-reveal>
+      {stats.map((s, i) => (
+        <div class="stat">
+          <dt class="stat__label">
+            {s.label}
+            <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+          </dt>
+          <dd class={s.plain ? "stat__value stat__value--plain" : "stat__value"}>{s.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- ─────────────────────────── Services ─────────────────────────── -->
+  <section class="wrap section">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">What we do</p>
+      <h2>Six things we are asked for <span class="accent">most.</span></h2>
+      <p class="lead">
+        Every engagement starts with a plan and ends with a number we agreed on up front.
+        Book one service or hand us the whole programme.
+      </p>
+    </div>
+
+    <div class="grid grid--3" data-reveal>
+      {featured.map((s) => (
+        <article class="card">
+          <h3 class="card__title">{s.category}</h3>
+          <h4 class="h3" style="font-size:var(--text-md);margin-bottom:var(--space-2)">{s.name}</h4>
+          <p>{s.desc}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="btn-row" style="margin-top:var(--space-6)" data-reveal>
+      <a class="link-arrow" href="/services">
+        All twelve services
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ───────────────────────── Case study ─────────────────────────── -->
+  <section class="wrap section">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">Selected work</p>
+      <h2>SportyKore went from launch to a <span class="accent">live league network.</span></h2>
+      <p class="lead">
+        A grassroots football league platform with no audience, no accounts and a sector
+        that runs on trust. We built the positioning and took it to the academies directly.
+      </p>
+    </div>
+
+    <article class="case" data-reveal>
+      <header class="case__head">
+        <div class="case__brand">
+          <img class="case__logo" src="/logo.jpeg" alt="" width="44" height="44" />
+          <div>
+            <h3 class="case__name">SportyKore</h3>
+            <p class="case__kicker">Sports platform · Launch marketing</p>
           </div>
-          {latest.map((post, i) => (
-            <a
-              class="song song--link"
-              href={post.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span class="song__no">{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{post.title}</h3>
-                <p>
-                  <span class="song__meta">{formatDate(post.date)}</span>
-                  {" · "}
-                  {post.excerpt}
-                </p>
-              </div>
-              <span class="song__tag">{post.tag}</span>
-              <span class="song__play" aria-hidden="true">▶ Play</span>
-            </a>
+        </div>
+        <span class="tag tag--gold">Case study 001</span>
+      </header>
+
+      <div class="case__body">
+        <div class="case__notes">
+          <div class="case__note">
+            <h4>The brief</h4>
+            <p>Take a brand-new league management platform to the academies who needed it, and turn interest into leagues that actually run.</p>
+          </div>
+          <div class="case__note">
+            <h4>What we did</h4>
+            <p>Built the positioning and messaging, produced academy-facing content, and ran direct outreach into football organisations across the community.</p>
+          </div>
+          <div class="case__note">
+            <h4>Where it landed</h4>
+            <p>Fifteen academies onboarded and four partnerships signed, with fixtures running on the platform week after week.</p>
+          </div>
+        </div>
+
+        <div class="case__metrics">
+          {caseMetrics.map((m) => (
+            <div>
+              <div class="metric__value">{m.value}</div>
+              <div class="metric__label">{m.label}</div>
+            </div>
           ))}
         </div>
-        <div style="margin-top:30px">
-          <a class="btn btn--line" href="/dildaily">All DilDaily drops</a>
+
+        <div class="btn-row" style="margin-top:var(--space-6)">
+          <a class="btn btn--ghost" href="/work">Read the full case study</a>
         </div>
-      </section>
-    )}
-  </div>
+      </div>
+    </article>
+
+    <div class="gallery" data-reveal>
+      {shots.map((shot) => (
+        <figure class="shot">
+          <img src={shot.src} alt={shot.alt} loading="lazy" decoding="async" width={shot.w} height={shot.h} />
+          <figcaption>{shot.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- ─────────────────────────── The story ────────────────────────── -->
+  <section class="wrap section">
+    <div class="split">
+      <div data-reveal>
+        <p class="eyebrow">Why we work this way</p>
+        <h2>Our founder spent years on <span class="accent">stage</span> before he spent them on strategy.</h2>
+        <p class="body-text" style="margin-top:var(--space-5)">
+          Playing to a room teaches you things a marketing course does not. You learn in
+          about thirty seconds whether people are with you. You learn that the opening
+          matters more than the encore, that you earn the next song every single time,
+          and that nobody claps politely for a set that was really about you.
+        </p>
+        <p class="body-text">
+          That is the whole method, moved into marketing. Know exactly who is in the room.
+          Open with something worth their attention. Then give them a reason to come back —
+          and measure whether they did.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <blockquote class="quote">
+          <p>You do not get a second intro. Either the first thirty seconds earn the rest, or there is no rest.</p>
+          <cite>DilDaily · Founder</cite>
+        </blockquote>
+
+        <ul class="checks" style="margin-top:var(--space-6)">
+          {[
+            "Strategy before spend, always",
+            "One agreed number per engagement",
+            "Work shipped weekly, not quarterly",
+            "Plain reporting, no vanity metrics",
+          ].map((item) => (
+            <li>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────────────  Journal ─────────────────────────── -->
+  {latest.length > 0 && (
+    <section class="wrap section">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Journal</p>
+        <h2>Recent <span class="accent">writing.</span></h2>
+        <p class="lead">Notes on marketing, sport, culture and the stories moving the market.</p>
+      </div>
+
+      <div class="list" data-reveal>
+        <div class="list__head">
+          <span><strong>DilDaily</strong> — latest posts</span>
+          <a href="/dildaily" style="color:inherit">View all</a>
+        </div>
+        {latest.map((post, i) => (
+          <a class="row" href={post.href} target="_blank" rel="noopener noreferrer">
+            <span class="row__num">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <span class="row__meta">{formatDate(post.date)}</span>
+              <h3 class="row__title">{post.title}</h3>
+              <p class="row__desc">{post.excerpt}</p>
+            </div>
+            <span class="tag">{post.tag}</span>
+            <span class="row__chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- ──────────────────────────── CTA ─────────────────────────────── -->
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Tell us the number you need to move.</h2>
+        <p>Send a short brief and we will come back with an honest view on whether we are the right studio for it — and what it would take.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+  </section>
 </Base>

@@ -3,6 +3,15 @@ import nodemailer from "nodemailer";
 
 export const prerender = false;
 
+/** Escape user-supplied text before it goes into the email's HTML body. */
+const esc = (v: string) =>
+  String(v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
 export const POST: APIRoute = async ({ request }) => {
   // Only accept JSON
   const contentType = request.headers.get("content-type") ?? "";
@@ -94,11 +103,11 @@ export const POST: APIRoute = async ({ request }) => {
         </h2>
       </div>
       <div style="padding:28px">
-        <p style="margin:0 0 18px"><strong style="color:#E6A817">Name:</strong> ${name}</p>
-        <p style="margin:0 0 18px"><strong style="color:#E6A817">Email:</strong> <a href="mailto:${email}" style="color:#7b2fd4">${email}</a></p>
-        ${subject ? `<p style="margin:0 0 18px"><strong style="color:#E6A817">Subject:</strong> ${subject}</p>` : ""}
+        <p style="margin:0 0 18px"><strong style="color:#E6A817">Name:</strong> ${esc(name)}</p>
+        <p style="margin:0 0 18px"><strong style="color:#E6A817">Email:</strong> <a href="mailto:${encodeURIComponent(email)}" style="color:#9d6be8">${esc(email)}</a></p>
+        ${subject ? `<p style="margin:0 0 18px"><strong style="color:#E6A817">Subject:</strong> ${esc(subject)}</p>` : ""}
         <p style="margin:0 0 10px"><strong style="color:#E6A817">Message:</strong></p>
-        <div style="background:#120b1c;border:1px solid rgba(230,168,23,.18);border-radius:8px;padding:16px;white-space:pre-wrap;color:rgba(255,255,255,.85)">${message}</div>
+        <div style="background:#120b1c;border:1px solid rgba(230,168,23,.18);border-radius:8px;padding:16px;white-space:pre-wrap;color:rgba(255,255,255,.85)">${esc(message)}</div>
       </div>
       <div style="padding:16px 28px;border-top:1px solid rgba(230,168,23,.18);font-size:.8rem;color:rgba(255,255,255,.45)">
         Sent via growwithkma.com contact form

@@ -1,40 +1,83 @@
 ---
 import Base from "../layouts/Base.astro";
+import { services, WHATSAPP } from "../data/site";
 
-const services = [
-  ["Digital Marketing Strategy", "Positioning, channels, budgets, KPIs.", "Opener"],
-  ["Social Media Management", "Always-on channels, on-brand and consistent.", "Crowd fav"],
-  ["Content Creation", "Copy, video, and photography that converts.", "Hit"],
-  ["Brand Identity & Branding", "Naming, voice, and visual systems.", "Anthem"],
-  ["Graphic Design", "Campaign assets across every format.", "Deep cut"],
-  ["Website Design", "Fast, mobile-first, SEO-ready sites.", "Hit"],
-  ["SEO", "Rank for the searches that matter.", "Slow build"],
-  ["Paid Advertising", "Meta, Google, and programmatic done right.", "Banger"],
-  ["Email Marketing", "Sequences and newsletters people actually read.", "B-side"],
-  ["Sports Marketing", "Clubs, academies, athletes, sponsorships.", "Headliner"],
-  ["Event Promotion", "Fill the venue. Sell the moment.", "Live cut"],
-  ["Business Consulting", "Growth advisory for founders and teams.", "Encore"],
+const steps = [
+  { title: "Listen", desc: "We start with the business, not the channel — who buys, what blocks them, and the one number that has to move." },
+  { title: "Plan",   desc: "A written plan: positioning, channels, budget and the target we will both be judged against." },
+  { title: "Make",   desc: "Content, campaigns and assets produced on a weekly rhythm so momentum never stalls." },
+  { title: "Report", desc: "Plain reporting against the agreed number. What worked, what did not, what changes next month." },
 ];
 ---
-<Base title="Services - DilDaily · growwithkma.com">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow">Tonight's setlist</div>
-      <h2>Twelve services. <span class="g">No filler tracks.</span></h2>
-      <p class="sub">Book a single or run the whole show - every service performed live by a professional team.</p>
-      <div class="setlist">
-        <div class="setlist__head"><span>DilDaily · The Growth Tour</span><span>Setlist 2026</span></div>
-        {services.map(([name, desc, tag], i) => (
-          <div class="song">
-            <span class="song__no">{String(i + 1).padStart(2, "0")}</span>
-            <div><h3>{name}</h3><p>{desc}</p></div>
-            <span class="song__tag">{tag}</span>
+
+<Base
+  title="Services — DilDaily"
+  description="Twelve marketing services for sports organisations, startups and brands: strategy, content, paid media, brand identity, SEO, sports marketing and more."
+>
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>Services</span>
+      <span>12 disciplines</span>
+    </div>
+    <h1 class="hero__title" style="font-size:var(--text-3xl);max-width:20ch" data-reveal>
+      Twelve services. One <span class="accent">plan</span> behind them.
+    </h1>
+    <p class="hero__lead" data-reveal>
+      Take one service or hand over the whole programme. Either way the work starts with a
+      written plan and ends with reporting against a number we agreed before we began.
+    </p>
+    <div class="btn-row" data-reveal>
+      <a class="btn btn--primary" href="/contact">Request a quote</a>
+      <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">Ask on WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="list" data-reveal>
+      <div class="list__head">
+        <span><strong>DilDaily</strong> — service list</span>
+        <span>2026</span>
+      </div>
+      {services.map((s, i) => (
+        <div class="row">
+          <span class="row__num">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h2 class="row__title">{s.name}</h2>
+            <p class="row__desc">{s.desc}</p>
           </div>
-        ))}
+          <span class="tag">{s.category}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="section-head" data-reveal>
+      <p class="eyebrow">How we work</p>
+      <h2>Four steps, every <span class="accent">engagement.</span></h2>
+      <p class="lead">No mystery process. You always know what is happening this week and what it is meant to achieve.</p>
+    </div>
+    <div class="steps" data-reveal>
+      {steps.map((step, i) => (
+        <article class="step">
+          <span class="step__num">Step {String(i + 1).padStart(2, "0")}</span>
+          <h3>{step.title}</h3>
+          <p>{step.desc}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap section">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Not sure which of these you need?</h2>
+        <p>Describe the problem in a couple of sentences. We will tell you which services actually apply — and which ones you can skip.</p>
       </div>
-      <div style="margin-top:30px">
-        <a class="btn btn--gold" href="https://wa.me/2349025151604" target="_blank" rel="noopener">Book via WhatsApp</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact">Start a project</a>
+        <a class="btn btn--ghost" href="/work">See the work</a>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 </Base>

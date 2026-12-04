@@ -1,107 +1,196 @@
 ---
 import Base from "../layouts/Base.astro";
+import { WHATSAPP, EMAIL } from "../data/site";
+
+const socials = [
+  { label: "Instagram", href: "https://www.instagram.com/growwithkmaofficial/" },
+  { label: "LinkedIn",  href: "https://www.linkedin.com/company/growwithkma" },
+  { label: "Facebook",  href: "https://www.facebook.com/growwithkma" },
+  { label: "X",         href: "https://x.com/growwithkma" },
+];
 ---
-<Base title="Contact - DilDaily · growwithkma.com">
-  <div class="wrap">
-    <section>
-      <div class="eyebrow">Backstage pass</div>
-      <h2>Let's grow your business <span class="g">together.</span></h2>
-      <p class="sub">
-        Whether you're launching something new or scaling what works, DilDaily has the strategy
-        to take your brand to the next level. Reach us directly on WhatsApp for the fastest response.
-      </p>
 
-      <div class="contact-grid">
-        <!-- Form -->
-        <div>
-          <form id="contact-form" novalidate>
-            <div class="field">
-              <label for="name">Name</label>
-              <input id="name" name="name" type="text" placeholder="Your name" required />
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input id="email" name="email" type="email" placeholder="you@company.com" required />
-            </div>
-            <div class="field">
-              <label for="subject">Subject</label>
-              <input id="subject" name="subject" type="text" placeholder="What's the show about?" />
-            </div>
-            <div class="field">
-              <label for="message">Project details</label>
-              <textarea id="message" name="message" rows="5" placeholder="Tell us about the show you want to put on" required></textarea>
-            </div>
-            <button type="submit" class="btn btn--gold" id="submit-btn">Send message</button>
-            <div class="form-msg" id="form-msg"></div>
-          </form>
-        </div>
+<Base
+  title="Contact — DilDaily"
+  description="Start a project with DilDaily. Message us on WhatsApp, email partnerships@growwithkma.com, or send a brief through the form."
+>
+  <section class="wrap hero">
+    <div class="hero__index">
+      <span>Contact</span>
+      <span>Replies within hours</span>
+    </div>
+    <h1 class="hero__title" style="font-size:var(--text-3xl);max-width:20ch" data-reveal>
+      Tell us what you need to <span class="accent">grow.</span>
+    </h1>
+    <p class="hero__lead" data-reveal>
+      Launching something new or scaling what already works — send a short brief and we
+      will come back with a straight answer on whether we are the right studio for it.
+    </p>
+  </section>
 
-        <!-- Info -->
-        <div>
-          <div class="c-item">
-            <span>WhatsApp</span>
-            <a href="https://wa.me/2349025151604" target="_blank" rel="noopener">0902 515 1604</a>
+  <section class="wrap section">
+    <div class="split split--even">
+      <!-- Form -->
+      <div data-reveal>
+        <h2 class="h3" style="margin-bottom:var(--space-5)">Send a brief</h2>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name"
+                   placeholder="Your name" required aria-describedby="name-error" />
+            <p class="field__error" id="name-error"></p>
           </div>
-          <div class="c-item">
-            <span>Email</span>
-            <a href="mailto:partnerships@growwithkma.com">partnerships@growwithkma.com</a>
+
+          <div class="field">
+            <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email"
+                   placeholder="you@company.com" required aria-describedby="email-error" />
+            <p class="field__error" id="email-error"></p>
           </div>
-          <div class="c-item">
-            <span>Office</span>
-            <span>Virtual - serving clients across Africa &amp; beyond</span>
+
+          <div class="field">
+            <label for="subject">Subject</label>
+            <input id="subject" name="subject" type="text"
+                   placeholder="What is this about?" />
           </div>
-          <div class="socials">
-            <a class="soc" href="https://www.facebook.com/growwithkma" target="_blank" rel="noopener" aria-label="Facebook">Facebook</a>
-            <a class="soc" href="https://www.instagram.com/growwithkmaofficial/" target="_blank" rel="noopener" aria-label="Instagram">Instagram</a>
-            <a class="soc" href="https://www.linkedin.com/company/growwithkma" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
-            <a class="soc" href="https://x.com/growwithkma" target="_blank" rel="noopener" aria-label="X / Twitter">X</a>
+
+          <div class="field">
+            <label for="message">Project details <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="message" name="message" rows="6" required aria-describedby="message-error"
+                      placeholder="What are you trying to grow, who is it for, and what does success look like?"></textarea>
+            <p class="field__error" id="message-error"></p>
           </div>
-          <div class="amp-card" style="margin-top:22px">
-            <h3>Fan club (newsletter)</h3>
-            <p>Marketing tips and insights, straight from the tour bus. Coming soon.</p>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn--primary" id="submit-btn">Send brief</button>
+            <a class="btn btn--ghost" href={WHATSAPP} target="_blank" rel="noopener">Or message on WhatsApp</a>
           </div>
-        </div>
+
+          <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+        </form>
       </div>
-    </section>
-  </div>
+
+      <!-- Details -->
+      <div data-reveal>
+        <h2 class="h3" style="margin-bottom:var(--space-5)">Reach us directly</h2>
+
+        <dl class="details">
+          <div>
+            <dt>WhatsApp</dt>
+            <dd><a href={WHATSAPP} target="_blank" rel="noopener">0902 515 1604</a></dd>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd>
+          </div>
+          <div>
+            <dt>Studio</dt>
+            <dd>Virtual — serving clients across Africa &amp; beyond</dd>
+          </div>
+          <div>
+            <dt>Hours</dt>
+            <dd>Mon–Sat, 9am–6pm WAT</dd>
+          </div>
+        </dl>
+
+        <div class="socials">
+          {socials.map((s) => (
+            <a class="soc" href={s.href} target="_blank" rel="noopener">
+              {s.label}
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M5 11l6-6m0 0H6m5 0v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          ))}
+        </div>
+
+        <article class="card" style="margin-top:var(--space-6)">
+          <h3 class="card__title">Prefer to talk first?</h3>
+          <p>WhatsApp is the fastest route. Send a message with a sentence about the business and we will book a call from there.</p>
+        </article>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <script>
-const form = document.getElementById('contact-form') as HTMLFormElement;
-const btn  = document.getElementById('submit-btn') as HTMLButtonElement;
-const msg  = document.getElementById('form-msg') as HTMLDivElement;
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const btn = document.getElementById("submit-btn") as HTMLButtonElement | null;
+  const msg = document.getElementById("form-msg") as HTMLElement | null;
 
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  btn.textContent = 'Sending…';
-  btn.setAttribute('disabled', '');
-  msg.style.display = 'none';
-  msg.className = 'form-msg';
+  if (form && btn && msg) {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const body = Object.fromEntries(new FormData(form));
+    const setError = (id: string, text: string) => {
+      const input = document.getElementById(id) as HTMLInputElement | null;
+      const slot = document.getElementById(`${id}-error`);
+      if (!input || !slot) return;
+      slot.textContent = text;
+      if (text) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    };
 
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+    const validate = () => {
+      const data = new FormData(form);
+      const name = String(data.get("name") ?? "").trim();
+      const email = String(data.get("email") ?? "").trim();
+      const message = String(data.get("message") ?? "").trim();
+
+      setError("name", name ? "" : "Please tell us your name.");
+      setError(
+        "email",
+        !email ? "We need an email to reply to." : EMAIL_RE.test(email) ? "" : "That email address does not look right."
+      );
+      setError("message", message ? "" : "A sentence or two about the project is enough.");
+
+      return Boolean(name && EMAIL_RE.test(email) && message);
+    };
+
+    // Validate a field once it has been touched and left.
+    ["name", "email", "message"].forEach((id) => {
+      const el = document.getElementById(id);
+      el?.addEventListener("blur", () => {
+        if (el.getAttribute("data-touched")) validate();
+        el.setAttribute("data-touched", "true");
+      });
     });
-    const data = await res.json();
-    if (res.ok) {
-      msg.textContent = '✅ Message sent - we\'ll be in touch soon!';
-      msg.classList.add('success');
-      form.reset();
-    } else {
-      console.log(data);
-      throw new Error(data.error || 'Unknown error');
-    }
-  } catch (err: any) {
-    msg.textContent = `❌ Something went wrong: ${err.message}`;
-    msg.classList.add('error');
-  } finally {
-    msg.style.display = 'block';
-    btn.textContent = 'Send message';
-    btn.removeAttribute('disabled');
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      msg.textContent = "";
+      msg.removeAttribute("data-state");
+
+      if (!validate()) {
+        const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+        firstInvalid?.focus();
+        return;
+      }
+
+      btn.textContent = "Sending…";
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Something went wrong.");
+
+        msg.textContent = "Thanks — your brief is on its way. We will reply shortly.";
+        msg.dataset.state = "success";
+        form.reset();
+        ["name", "email", "message"].forEach((id) => setError(id, ""));
+      } catch (err) {
+        const detail = err instanceof Error ? err.message : "Something went wrong.";
+        msg.textContent = `${detail} You can also reach us on WhatsApp.`;
+        msg.dataset.state = "error";
+      } finally {
+        btn.textContent = "Send brief";
+        btn.disabled = false;
+      }
+    });
   }
-});
 </script>
