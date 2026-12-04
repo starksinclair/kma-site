@@ -24,7 +24,7 @@ what.
 ## The formatting you'll actually use
 
 Text can be **bold** for emphasis or *italic* for a title or an aside. Links look
-[like this](https://growwithkma.com) — the words you link matter, so link the
+[like this](https://www.growwithkma.com) — the words you link matter, so link the
 phrase a reader would search for rather than "click here".
 
 Lists work too:

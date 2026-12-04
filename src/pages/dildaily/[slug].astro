@@ -31,7 +31,8 @@ interface Props {
 
 const { post, newer, older } = Astro.props as Props;
 const { Content } = await post.render();
-const url = `https://growwithkma.com/dildaily/${post.slug}`;
+const SITE = Astro.site?.href.replace(/\/$/, "") ?? "";
+const url = `${SITE}/dildaily/${post.slug}`;
 
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
@@ -43,7 +44,7 @@ const jsonLd = JSON.stringify({
   publisher: { "@type": "Organization", name: "DilDaily" },
   mainEntityOfPage: url,
   ...(post.data.cover
-    ? { image: new URL(post.data.cover, "https://growwithkma.com").href }
+    ? { image: new URL(post.data.cover, SITE).href }
     : {}),
   // Escape "<" so the payload can never close the <script> element early.
 }).replace(/</g, "\\u003c");

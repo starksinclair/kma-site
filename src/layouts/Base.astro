@@ -33,6 +33,8 @@ const nav = [
 
 const WHATSAPP = "https://wa.me/2349025151604";
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+// From `site` in astro.config.mjs, so the canonical host is defined once.
+const SITE = Astro.site?.href.replace(/\/$/, "") ?? "";
 
 const marquee = [
   "Strategy", "Content", "Paid media", "Brand", "Sports marketing",
@@ -50,13 +52,13 @@ const marquee = [
     <meta name="theme-color" content="#08070a" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://growwithkma.com" />
+    <meta property="og:url" content={`${SITE}${currentPath === "/" ? "/" : currentPath}`} />
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="DilDaily" />
     <meta name="twitter:card" content="summary_large_image" />
-    {ogImage && <meta property="og:image" content={new URL(ogImage, "https://growwithkma.com").href} />}
-    {ogImage && <meta name="twitter:image" content={new URL(ogImage, "https://growwithkma.com").href} />}
-    <link rel="canonical" href={`https://growwithkma.com${currentPath === "/" ? "/" : currentPath}`} />
+    {ogImage && <meta property="og:image" content={new URL(ogImage, SITE).href} />}
+    {ogImage && <meta name="twitter:image" content={new URL(ogImage, SITE).href} />}
+    <link rel="canonical" href={`${SITE}${currentPath === "/" ? "/" : currentPath}`} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

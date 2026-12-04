@@ -6,7 +6,7 @@ database and no server to keep running.
 
 Two ways to write:
 
-- **The editor at [growwithkma.com/admin](https://growwithkma.com/admin)** — a
+- **The editor at [growwithkma.com/admin](https://www.growwithkma.com/admin)** — a
   normal web form. This is the one to use day to day.
 - **Directly in the repo** — add a `.md` file to `src/content/journal/`.
 
@@ -27,8 +27,8 @@ and fill in:
 | Field | Value |
 | --- | --- |
 | Application name | `DilDaily Journal Editor` |
-| Homepage URL | `https://growwithkma.com` |
-| Authorization callback URL | `https://growwithkma.com/api/oauth/callback` |
+| Homepage URL | `https://www.growwithkma.com` |
+| Authorization callback URL | `https://www.growwithkma.com/api/oauth/callback` |
 
 The callback URL has to match exactly — that is the address GitHub is allowed
 to send people back to after they sign in.
@@ -59,7 +59,7 @@ people**, with the **Write** role.
 
 Turning someone's access off later means removing them there, and nothing else.
 
-That's it. The editor is at **https://growwithkma.com/admin**.
+That's it. The editor is at **https://www.growwithkma.com/admin**.
 
 ---
 

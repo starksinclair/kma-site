@@ -11,7 +11,12 @@ backend:
   branch: main
   # Sign-in runs through this site's own /api/oauth routes, so there is no
   # third-party service in the loop and no password to store anywhere.
-  base_url: https://growwithkma.com
+  #
+  # This MUST be the www origin, not the apex. The apex 308-redirects to
+  # www, and the editor only accepts the sign-in handshake from a window
+  # whose origin exactly equals this value - via the apex the popup ends
+  # up on www, the message is ignored, and sign-in hangs forever.
+  base_url: https://www.growwithkma.com
   auth_endpoint: api/oauth
   commit_messages:
     create: "journal: add {{slug}}"
@@ -20,8 +25,8 @@ backend:
     uploadMedia: "journal: add image {{path}}"
     deleteMedia: "journal: remove image {{path}}"
 
-site_url: https://growwithkma.com
-display_url: https://growwithkma.com
+site_url: https://www.growwithkma.com
+display_url: https://www.growwithkma.com
 logo:
   # Relative, so it loads on the live site and on localhost alike.
   src: /favicon.svg
