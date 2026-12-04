@@ -4,7 +4,10 @@ date: 2026-12-04
 excerpt: A template post that never appears on the live site. Duplicate it when you want a starting point.
 tag: Notes
 author: DilDaily
-draft: true
+draft: false
+cover: ''
+coverAlt: ''
+externalUrl: ''
 ---
 
 This post has **Draft** switched on, so it does not appear on the live site. It is
