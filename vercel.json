@@ -1,5 +1,4 @@
 {
   "framework": "astro",
-  "$comment": "buildCommand is explicit because the Astro preset otherwise runs a bare `astro build`, which would skip scripts/vercel-node-runtime.mjs — see that file for why it is needed.",
   "buildCommand": "npm run build"
 }
