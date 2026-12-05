@@ -76,7 +76,7 @@ excerpt: |-
   Read. Learn. Grow. 💜
 tag: Insights
 author: Fred Anusiem
-draft: true
+draft: false
 cover: /posts/201148.jpg
 coverAlt: The Ultimate Guide to Building a Smarter, More Profitable LPG Business by Fred Anusiem — a practical guide for LPG business owners, gas plant operators and cooking gas consumers, exploring better business management, customer service and a smarter future for the LPG industry.
 externalUrl: https://drive.google.com/file/d/1yrBa8kM_Ryb-zP6rSDcluL6WXIYdaW6Z/view?usp=drivesdk
